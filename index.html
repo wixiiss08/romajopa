@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+   <link rel="stylesheet" href="glavnaya.css">
+</head>
+<body>
+    <main>
+        <header>
+            <img src="./IMG_20260529_174654.jpg"class="logo">
+            <h1>Любимому моему💖</h1>
+        </header>
+    </main>
+   <div class="container" id="login-box">
+        <h2>Введи пароль</h2>
+        <p>Подсказка:дата знакомства</p>
+        <input type="password" id="password-input" placeholder="Пароль">
+        <button onclick="checkPassword()">Войти</button>
+        <p class="error-message" id="error-text">Неверный пароль. Попробуйте еще раз.</p>
+    </div>
+
+    </div>
+
+    <script>
+        function checkPassword() {
+            const input = document.getElementById('password-input').value;
+            const errorText = document.getElementById('error-text');
+            if (input === '2508') {
+              window.location.href='mess.html'
+               
+            } else {
+               
+                errorText.style.display = 'block';
+                document.getElementById('password-input').value = '';
+            }
+        }
+        document.getElementById('password-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+    </script>
+</body>
+</html>
